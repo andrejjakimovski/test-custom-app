@@ -1,0 +1,22 @@
+query RunInput {
+  cart {
+    lines {
+      id
+      quantity
+      merchandise {
+        ... on ProductVariant {
+          id
+          product {
+            id
+            metafields(identifiers: [
+              {namespace: "custom", key: "linked_free_product"}
+            ]) {
+              value
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

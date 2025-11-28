@@ -1,0 +1,17 @@
+api_version = "2024-10"
+
+[[extensions]]
+uid = "7f1c21e3-80ec-1468-e433-38710228ddde7c390067"
+type = "function"
+name = "cart-transform-free-product"
+handle = "cart-transform-free-product"
+
+[extensions.build]
+command = "cargo wasi build --release"
+path = "target/wasm32-wasi/release/cart_transform_free_product.wasm"
+
+[[extensions.targeting]]
+target = "purchase.cart-transform.run"
+input_query = "src/run.graphql"
+export = "run"
+
